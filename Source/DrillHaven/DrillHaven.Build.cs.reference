@@ -1,0 +1,43 @@
+// Copyright (c) DrillHaven. All Rights Reserved.
+
+using UnrealBuildTool;
+
+public class DrillHaven : ModuleRules
+{
+	public DrillHaven(ReadOnlyTargetRules Target) : base(Target)
+	{
+		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
+
+		// Allow clean subfolder includes such as "Data/DrillHavenTypes.h" and "Core/DrillHavenTags.h".
+		PublicIncludePaths.AddRange(new string[]
+		{
+			ModuleDirectory
+		});
+
+		// Day-1 default Third Person C++ dependencies only (compiles out of the box on UE 5.4 / 5.5+).
+		PublicDependencyModuleNames.AddRange(new string[]
+		{
+			"Core",
+			"CoreUObject",
+			"Engine",
+			"InputCore",
+			"EnhancedInput",
+			"GameplayTags"
+
+			// Milestones 2–3 optional plugin/UI modules (enable the matching plugins first):
+			// "CommonUI",
+			// "StateTreeModule",
+			// "SmartObjectsModule",
+			// "UMG",
+			// "Slate",
+			// "SlateCore"
+		});
+
+		PrivateDependencyModuleNames.AddRange(new string[]
+		{
+			// Uncomment if Slate/UMG is only referenced from .cpp files:
+			// "Slate",
+			// "SlateCore"
+		});
+	}
+}
