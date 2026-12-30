@@ -437,6 +437,56 @@ def build_gear_handdrill():
     mb.export_glb(os.path.join(OUT_DIR, "SM_Gear_HandDrill.glb"))
 
 
+def build_gear_coil_hammer():
+    mb = MeshBuilder(["Gunmetal", "RustRed", "Bronze", "Ochre", "SpiralCrystal"])
+    # Heavy industrial two-tone handle extending forward (+X) from hand grip
+    mb.add_cylinder("Timber" if False else "RustRed", r_bot=2.5, r_top=2.5, height=20, sides=8, pos=(-8, 0, 0), rot=(0, 90, 0))
+    mb.add_cylinder("Gunmetal", r_bot=2.2, r_top=2.4, height=42, sides=8, pos=(12, 0, 0), rot=(0, 90, 0))
+    # Brass shock-coil collar
+    mb.add_cylinder("Bronze", r_bot=4.4, r_top=4.4, height=6, sides=8, pos=(44, 0, 0), rot=(0, 90, 0))
+    # Massive kinetic hammer head (vertical Z block + front/back strike faces)
+    mb.add_box("Gunmetal", 16, 14, 30, pos=(54, 0, 0), bevel=2.2)
+    mb.add_box("Ochre", 17.5, 11, 8, pos=(54, 0, 12), bevel=1.5)
+    mb.add_box("Ochre", 17.5, 11, 8, pos=(54, 0, -12), bevel=1.5)
+    # Glowing Spiral impact core in center of hammer head
+    mb.add_cylinder("SpiralCrystal", r_bot=4.5, r_top=4.5, height=16.5, sides=8, pos=(54, -8.25, 0), rot=(-90, 0, 0))
+    mb.export_glb(os.path.join(OUT_DIR, "SM_Gear_CoilHammer.glb"))
+
+
+def build_gear_mining_helmet():
+    mb = MeshBuilder(["Ochre", "RustRed", "Gunmetal", "Bronze", "SpiralCrystal"])
+    # Origin matches Equip_GogglesMesh (13, 0, 24) on HeadPivot -> helmet sits centered over head (-13, 0, 3)
+    # Dome shell
+    mb.add_octa_sphere("Ochre", 15.8, 15.0, 12.0, pos=(-13.5, 0, 4.0))
+    # Brim & reinforcing crown ridge
+    mb.add_cylinder("RustRed", r_bot=16.8, r_top=16.2, height=3.2, sides=12, pos=(-13.0, 0, -1.5), ellip_y=0.96)
+    mb.add_box("RustRed", 26, 4.5, 6.0, pos=(-13.5, 0, 13.5), bevel=1.2)
+    # Front visor lip (+X)
+    mb.add_box("Gunmetal", 8.0, 16.0, 2.4, pos=(2.0, 0, -0.5), rot=(0, 12, 0), bevel=0.8)
+    # Brass headlamp barrel & glowing cyan-warm lens on front forehead!
+    mb.add_cylinder("Bronze", r_bot=4.6, r_top=5.2, height=7.0, sides=10, pos=(-1.5, 0, 5.5), rot=(0, 90, 0))
+    mb.add_cylinder("SpiralCrystal", r_bot=3.9, r_top=3.9, height=2.0, sides=10, pos=(4.8, 0, 5.5), rot=(0, 90, 0))
+    mb.export_glb(os.path.join(OUT_DIR, "SM_Gear_MiningHelmet.glb"))
+
+
+def build_gear_hauler_rig():
+    mb = MeshBuilder(["Gunmetal", "Ochre", "RustRed", "Bronze", "SpiralCrystal"])
+    # Heavy exo-frame steel cargo rack behind Pilot back (-X)
+    mb.add_box("Gunmetal", 18, 32, 34, pos=(-10, 0, 2), bevel=2.5)
+    # Twin vertical yellow/ochre side cargo canisters
+    for sy in (-14.0, 14.0):
+        mb.add_cylinder("Ochre", r_bot=6.2, r_top=6.2, height=32, sides=10, pos=(-11, sy, -14))
+        mb.add_cylinder("RustRed", r_bot=6.6, r_top=6.6, height=4.5, sides=10, pos=(-11, sy, 12))
+        mb.add_cylinder("Gunmetal", r_bot=6.5, r_top=6.5, height=4.5, sides=10, pos=(-11, sy, -12))
+    # Top roll-bar + antenna
+    mb.add_box("Bronze", 12, 34, 4.5, pos=(-10, 0, 21), bevel=1.0)
+    mb.add_cylinder("Gunmetal", r_bot=1.2, r_top=0.8, height=22, sides=6, pos=(-14, 13, 21))
+    mb.add_octa_sphere("SpiralCrystal", 2.4, 2.4, 2.4, pos=(-14, 13, 44))
+    # Glowing cyan central power stabilizer core
+    mb.add_box("SpiralCrystal", 5, 10, 14, pos=(-19.5, 0, 3), bevel=1.0)
+    mb.export_glb(os.path.join(OUT_DIR, "SM_Gear_HaulerRig.glb"))
+
+
 # ---------------------------------------------------------------------------
 # 3. WORLD LOOT PICKUP MESHES (~30 cm wide, unmistakable silhouettes)
 # ---------------------------------------------------------------------------
@@ -490,8 +540,11 @@ if __name__ == "__main__":
     build_gear_backpack()
     build_gear_wrench()
     build_gear_handdrill()
+    build_gear_coil_hammer()
+    build_gear_mining_helmet()
+    build_gear_hauler_rig()
     build_loot_scrap_alloy()
     build_loot_spiral_crystal()
     build_loot_bulkhead_plating()
     build_loot_ancient_core()
-    print("All 14 Pilot, Gear & Loot meshes exported cleanly.")
+    print("All 17 Pilot, Gear & Loot meshes exported cleanly.")

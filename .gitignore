@@ -38,6 +38,10 @@ compile_commands.json
 *.dll
 *.so
 *.dylib
+
+# Python caches
+__pycache__/
+*.pyc
 *.pdb
 *.exp
 *.ilk
